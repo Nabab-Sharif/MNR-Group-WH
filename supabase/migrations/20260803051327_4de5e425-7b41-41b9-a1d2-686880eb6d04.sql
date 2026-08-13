@@ -1,0 +1,1 @@
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS perm_undo_return boolean NOT NULL DEFAULT false;

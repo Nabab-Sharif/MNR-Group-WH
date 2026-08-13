@@ -1,0 +1,2 @@
+ALTER TABLE public.carton_entries DROP CONSTRAINT IF EXISTS carton_entries_entry_type_check;
+ALTER TABLE public.carton_entries ADD CONSTRAINT carton_entries_entry_type_check CHECK (entry_type = ANY (ARRAY['recv'::text,'stock'::text,'ship'::text,'sample'::text,'inspection'::text]));

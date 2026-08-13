@@ -1,0 +1,7 @@
+project_id = "nffbonzlnkfzkwnxwsij"
+
+[functions.send-push-notification]
+verify_jwt = false
+
+[functions.get-onesignal-config]
+verify_jwt = false
