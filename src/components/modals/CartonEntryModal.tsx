@@ -664,10 +664,10 @@ export default function CartonEntryModal({
         (r.location || "").trim()
           ? r
           : {
-              ...r,
-              location: first.label,
-              pcs_per_ctn: first.pcs_per_ctn || r.pcs_per_ctn,
-            },
+            ...r,
+            location: first.label,
+            pcs_per_ctn: first.pcs_per_ctn || r.pcs_per_ctn,
+          },
       ),
     );
   }, [open, isIssueEntry, stockLocationOptions, editing?.id]);
@@ -785,27 +785,27 @@ export default function CartonEntryModal({
       const requiredFields: [string, string][] =
         entryType === "sample"
           ? [
-              ["Destination", destination],
-              ["Receiver Name", receiver],
-              ["Receiver Phone", phone],
-              ["Department", dept],
-              ["Unit / Office", unitOffice],
-              ["Issued At", issuedAt],
-            ]
+            ["Destination", destination],
+            ["Receiver Name", receiver],
+            ["Receiver Phone", phone],
+            ["Department", dept],
+            ["Unit / Office", unitOffice],
+            ["Issued At", issuedAt],
+          ]
           : entryType === "inspection"
             ? [
-                ["Destination", destination],
-                ["Receiver", receiver],
-                ["Receiver Phone", phone],
-                ["Dept", dept],
-                ["Issued At", issuedAt],
-              ]
+              ["Destination", destination],
+              ["Receiver", receiver],
+              ["Receiver Phone", phone],
+              ["Dept", dept],
+              ["Issued At", issuedAt],
+            ]
             : [
-                ["Destination Port", destPort],
-                ["Truck Number", truckNo],
-                ["Driver Name", driverName],
-                ["Driver Phone", driverPhone],
-              ];
+              ["Destination Port", destPort],
+              ["Truck Number", truckNo],
+              ["Driver Name", driverName],
+              ["Driver Phone", driverPhone],
+            ];
       if (showHeaderFields) {
         requiredFields.push(["PO No", po], ["Style", style]);
       }
@@ -845,7 +845,7 @@ export default function CartonEntryModal({
             ["recv", "stock"].includes(e.entry_type),
           );
           dupe = (data || []).find(matches);
-        } catch {}
+        } catch { }
       }
 
       if (dupe) {
@@ -889,7 +889,7 @@ export default function CartonEntryModal({
         if (editing?.remarks) {
           try {
             existingMeta = JSON.parse(editing.remarks);
-          } catch {}
+          } catch { }
         }
         const preserved: Record<string, string> = {};
         if (existingMeta.status) preserved.status = existingMeta.status;
@@ -1472,7 +1472,7 @@ export default function CartonEntryModal({
                 onClick={() => setRows((p) => [emptyRow(), ...p])}
                 className="mt-3 w-full sm:w-auto"
               >
-                <Plus className="w-4 h-4 mr-1" /> Add Row
+                <Plus className="w-4 h-4 mr-1" /> Add Carton
               </Button>
             </div>
 
@@ -1519,22 +1519,20 @@ export default function CartonEntryModal({
               <button
                 type="button"
                 onClick={() => setAddEntryTab("add-carton")}
-                className={`px-4 py-2 text-sm font-semibold border-b-2 transition-colors ${
-                  addEntryTab === "add-carton"
-                    ? "border-primary text-primary"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
+                className={`px-4 py-2 text-sm font-semibold border-b-2 transition-colors ${addEntryTab === "add-carton"
+                  ? "border-primary text-primary"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+                  }`}
               >
                 Add Carton
               </button>
               <button
                 type="button"
                 onClick={() => setAddEntryTab("carton-details")}
-                className={`px-4 py-2 text-sm font-semibold border-b-2 transition-colors ${
-                  addEntryTab === "carton-details"
-                    ? "border-primary text-primary"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
+                className={`px-4 py-2 text-sm font-semibold border-b-2 transition-colors ${addEntryTab === "carton-details"
+                  ? "border-primary text-primary"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+                  }`}
               >
                 Carton Details
               </button>
@@ -1545,14 +1543,14 @@ export default function CartonEntryModal({
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-sm font-semibold tracking-wider text-muted-foreground flex items-center gap-2">
-                      <Package className="w-4 h-4" /> Add Row Carton
+                      <Package className="w-4 h-4" /> Add Carton
                     </h3>
                     <Button
                       size="sm"
                       variant="secondary"
                       onClick={() => setRows((p) => [emptyRow(), ...p])}
                     >
-                      <Plus className="w-4 h-4 mr-1" /> Add Row
+                      <Plus className="w-4 h-4 mr-1" /> Add Carton
                     </Button>
                   </div>
 
